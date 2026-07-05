@@ -1,0 +1,7 @@
+{
+  "runtime": "java",
+  "working_dir": "application-source",
+  "start_command": "mvn tomcat7:run -Dmaven.tomcat.port=8080",
+  "port": 8080,
+  "domain": "liberty-mortage-java.rceus.duckdns.org"
+}
