@@ -30,7 +30,6 @@ buildNumber.properties
 # IDEs
 .idea/
 *.iml
-.vscode/
 *.code-workspace
 .project
 .classpath

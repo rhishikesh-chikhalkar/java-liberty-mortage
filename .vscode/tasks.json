@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Tomcat (Maven)",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "tomcat7:run",
+                "-Dmaven.tomcat.port=8080"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/application-source"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Debug Tomcat (Maven)",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "tomcat7:run",
+                "-Dmaven.tomcat.port=8080"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/application-source",
+                "env": {
+                    "MAVEN_OPTS": "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=8000"
+                }
+            },
+            "isBackground": true,
+            "problemMatcher": [
+                {
+                    "pattern": [
+                        {
+                            "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+                            "file": 1,
+                            "line": 2,
+                            "column": 3,
+                            "severity": 4,
+                            "message": 5
+                        }
+                    ],
+                    "background": {
+                        "activeOnStart": true,
+                        "beginsPattern": "^.*Listening for transport dt_socket.*$",
+                        "endsPattern": "^.*Listening for transport dt_socket.*$"
+                    }
+                }
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
+    ]
+}
