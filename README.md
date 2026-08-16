@@ -1,4 +1,4 @@
-# Liberty-Mortage Java Project
+# Liberty-Mortage Project
 
 'Liberty Mortage' has been designed to streamline and bring online the back-office activities of banking and finance companies offering various types of loans.
 
